@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>翁中疗芯酿｜数字酒坛权益中心</title>
+  <style>
+    :root {
+      --bg: #080605;
+      --bg-2: #120806;
+      --panel: rgba(255, 241, 205, 0.065);
+      --panel-2: rgba(255, 241, 205, 0.105);
+      --wine: #4a0c10;
+      --wine-2: #7d1c1e;
+      --wine-3: #ad3430;
+      --gold: #d5ad64;
+      --gold-2: #f2d596;
+      --gold-3: #a9793d;
+      --ivory: #fff0d2;
+      --muted: rgba(255, 240, 210, 0.66);
+      --muted-2: rgba(255, 240, 210, 0.46);
+      --green: #9fbd8c;
+      --blue: #8bb8c5;
+      --line: rgba(213, 173, 100, 0.32);
+      --line-2: rgba(213, 173, 100, 0.18);
+      --shadow: 0 30px 90px rgba(0, 0, 0, 0.46);
+      --radius-xl: 42px;
+      --radius-lg: 30px;
+      --radius-md: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      color: var(--ivory);
+      font-family: "Noto Serif SC", "Songti SC", "Microsoft YaHei", serif;
+      background:
+        radial-gradient(circle at 18% 9%, rgba(173, 52, 48, .38), transparent 28%),
+        radial-gradient(circle at 82% 18%, rgba(213, 173, 100, .20), transparent 32%),
+        radial-gradient(circle at 50% 100%, rgba(74, 12, 16, .78), transparent 38%),
+        linear-gradient(135deg, #050403 0%, #140806 48%, #050303 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(213, 173, 100, .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(213, 173, 100, .045) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at center, black, transparent 78%);
+      opacity: .8;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .42;
+      background:
+        url("data:image/svg+xml,%3Csvg width='260' height='260' viewBox='0 0 260 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d5ad64' stroke-opacity='.13' stroke-width='1'%3E%3Cpath d='M-20 126c34-32 66-32 100 0s66 32 100 0 66-32 100 0'/%3E%3Cpath d='M-20 160c34-32 66-32 100 0s66 32 100 0 66-32 100 0'/%3E%3Cpath d='M-20 194c34-32 66-32 100 0s66 32 100 0 66-32 100 0'/%3E%3C/g%3E%3C/svg%3E");
+      z-index: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(1480px, 100%);
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .nav {
+      position: sticky;
+      top: 18px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 16px 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(8, 6, 5, .68);
+      backdrop-filter: blur(24px);
+      box-shadow: 0 18px 55px rgba(0,0,0,.28);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 238px; }
+    .seal {
+      width: 44px; height: 44px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      color: var(--gold-2);
+      border: 1px solid rgba(242,213,150,.7);
+      background: radial-gradient(circle, rgba(213,173,100,.22), rgba(74,12,16,.12));
+      box-shadow: inset 0 0 20px rgba(213,173,100,.22), 0 0 35px rgba(213,173,100,.08);
+      font-weight: 900; font-size: 20px;
+    }
+    .brand strong { display: block; color: var(--gold-2); font-size: 17px; letter-spacing: .12em; }
+    .brand span { display: block; margin-top: 3px; color: rgba(255,240,210,.52); font-size: 10px; letter-spacing: .24em; text-transform: uppercase; }
+
+    .nav-links { display: flex; align-items: center; justify-content: center; gap: 4px; color: rgba(255,240,210,.70); font-size: 13px; letter-spacing: .08em; }
+    .nav-links a { padding: 10px 12px; border-radius: 999px; transition: .25s ease; white-space: nowrap; }
+    .nav-links a:hover { color: var(--gold-2); background: rgba(213,173,100,.12); }
+
+    .status-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 14px; border-radius: 999px;
+      color: #180905;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      font-size: 13px; font-weight: 800; white-space: nowrap;
+      box-shadow: 0 10px 30px rgba(213,173,100,.18);
+    }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: #315c22; animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(49,92,34,.7)} 70%{box-shadow:0 0 0 10px rgba(49,92,34,0)} 100%{box-shadow:0 0 0 0 rgba(49,92,34,0)} }
+
+    .hero {
+      min-height: 780px;
+      display: grid;
+      grid-template-columns: 1.03fr .97fr;
+      gap: 30px;
+      align-items: center;
+      padding: 62px 0 38px;
+    }
+    .hero-copy { padding: 30px 8px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 9px 14px; border: 1px solid rgba(213,173,100,.42); border-radius: 999px;
+      color: var(--gold-2); background: rgba(213,173,100,.08);
+      font-size: 13px; letter-spacing: .16em;
+    }
+    .eyebrow::before { content:""; width: 34px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+    h1 {
+      margin-top: 26px;
+      font-size: clamp(48px, 7.8vw, 104px);
+      line-height: .98;
+      letter-spacing: .08em;
+      color: var(--gold-2);
+      text-shadow: 0 9px 46px rgba(213,173,100,.15);
+    }
+    .sub-title { margin-top: 22px; max-width: 790px; font-size: clamp(18px,2vw,25px); line-height: 1.75; color: rgba(255,240,210,.82); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 15px 22px; border-radius: 999px; border: 1px solid var(--line);
+      background: rgba(255,241,205,.075); color: var(--ivory); font-weight: 800; letter-spacing: .08em;
+      cursor: pointer; transition: .28s ease;
+    }
+    .btn.primary { color: #190906; border-color: transparent; background: linear-gradient(135deg, var(--gold-2), var(--gold)); box-shadow: 0 18px 45px rgba(213,173,100,.20); }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 18px 45px rgba(0,0,0,.32); }
+
+    .hero-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 42px; max-width: 880px; }
+    .stat { padding: 18px; border: 1px solid var(--line-2); border-radius: 24px; background: rgba(255,241,205,.055); backdrop-filter: blur(14px); }
+    .stat strong { display: block; font-size: 22px; color: var(--gold-2); letter-spacing: .04em; }
+    .stat span { display: block; margin-top: 8px; color: var(--muted-2); font-size: 12px; line-height: 1.5; }
+
+    .hero-board {
+      position: relative; min-height: 660px; padding: 24px;
+      border: 1px solid rgba(213,173,100,.45); border-radius: var(--radius-xl);
+      background:
+        linear-gradient(145deg, rgba(255,241,205,.12), rgba(255,241,205,.03)),
+        radial-gradient(circle at 50% 0%, rgba(173,52,48,.42), transparent 42%),
+        rgba(6,5,4,.72);
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .hero-board::before { content:""; position:absolute; inset: 18px; border: 1px solid rgba(213,173,100,.28); border-radius: 32px; pointer-events:none; }
+    .hero-board::after { content:""; position:absolute; width: 540px; height:540px; right:-180px; top:-120px; border-radius:50%; background: radial-gradient(circle, rgba(213,173,100,.14), transparent 62%); border: 1px solid rgba(213,173,100,.16); }
+    .board-head { position:relative; z-index:1; display:flex; justify-content:space-between; gap:16px; align-items:center; margin-bottom: 18px; }
+    .board-head small { display:block; color: var(--muted-2); font-size: 12px; letter-spacing:.2em; text-transform: uppercase; }
+    .board-head strong { display:block; margin-top: 6px; color: var(--gold-2); font-size: 26px; letter-spacing:.12em; }
+    .nfc { padding: 10px 13px; border-radius: 16px; border:1px solid var(--line); color: var(--gold-2); background: rgba(213,173,100,.07); font-weight:900; letter-spacing:.12em; }
+
+    .jar-visual { position: relative; height: 350px; display: grid; place-items:center; z-index: 1; }
+    .orbit { position:absolute; border: 1px solid rgba(213,173,100,.22); border-radius:50%; transform: rotate(-18deg); }
+    .orbit.one { width: 430px; height:150px; animation: float 5.5s ease-in-out infinite; }
+    .orbit.two { width: 510px; height:190px; animation: float 7s ease-in-out infinite reverse; }
+    @keyframes float { 50% { transform: rotate(-18deg) translateY(-10px); } }
+    .jar {
+      width: min(300px, 78%); aspect-ratio: .80/1; position:relative;
+      border-radius: 48% 48% 38% 38%; transform: rotate(-2deg);
+      border: 1px solid rgba(213,173,100,.45);
+      background: radial-gradient(circle at 35% 24%, rgba(255,226,168,.42), transparent 12%), linear-gradient(135deg, #2d120c 0%, #7b251e 38%, #190805 100%);
+      box-shadow: inset -24px -28px 54px rgba(0,0,0,.45), inset 16px 20px 40px rgba(255,210,150,.08), 0 40px 90px rgba(0,0,0,.50);
+    }
+    .jar::before { content:""; position:absolute; left:50%; top:-24px; transform:translateX(-50%); width:56%; height:66px; border-radius:50%; border:1px solid rgba(213,173,100,.62); background: linear-gradient(180deg,#b4894c,#291009 70%); box-shadow: inset 0 -18px 24px rgba(0,0,0,.48); }
+    .jar::after { content:"酿"; position:absolute; left:50%; top:43%; transform:translate(-50%,-50%) rotate(5deg); width:116px; height:116px; display:grid; place-items:center; background:rgba(255,240,210,.9); color:#4a0c10; font-size:48px; font-weight:900; border-radius:22px; border:2px solid rgba(213,173,100,.88); box-shadow:0 14px 40px rgba(0,0,0,.38); }
+
+    .hash-box { position:relative; z-index:1; padding: 18px; border:1px solid var(--line); border-radius: 26px; background: rgba(0,0,0,.26); backdrop-filter: blur(12px); }
+    .label { color: var(--muted-2); font-size: 12px; letter-spacing:.14em; text-transform:uppercase; }
+    .hash-code { margin-top:12px; padding: 14px; border-radius: 18px; color:#120c04; background: linear-gradient(135deg, rgba(242,213,150,.96), rgba(169,121,61,.96)); font-family: Consolas, Monaco, monospace; font-size:13px; line-height:1.6; overflow-wrap:anywhere; }
+
+    .mini-ledger { position:relative; z-index:1; display:grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 12px; }
+    .mini-ledger div { padding: 12px; border:1px solid rgba(213,173,100,.18); border-radius: 18px; background: rgba(255,241,205,.045); }
+    .mini-ledger b { display:block; color: var(--gold-2); font-size: 15px; }
+    .mini-ledger span { display:block; margin-top:4px; color: var(--muted-2); font-size: 11px; }
+
+    .sections { display:grid; gap: 28px; padding: 34px 0; }
+    .section-title { display:flex; align-items:flex-end; justify-content:space-between; gap: 24px; margin-bottom: 18px; }
+    .section-title h2 { font-size: clamp(30px, 4vw, 52px); color: var(--gold-2); letter-spacing:.12em; font-weight:900; }
+    .section-title p { max-width: 560px; color: var(--muted); line-height:1.85; font-size:15px; text-align:right; }
+
+    .grid { display:grid; gap: 18px; }
+    .grid.four { grid-template-columns: repeat(4,1fr); }
+    .grid.three { grid-template-columns: repeat(3,1fr); }
+    .grid.two { grid-template-columns: repeat(2,1fr); }
+
+    .panel {
+      position:relative; padding: 24px; border:1px solid var(--line-2); border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(255,241,205,.085), rgba(255,241,205,.025)), rgba(8,6,5,.58);
+      box-shadow: 0 20px 58px rgba(0,0,0,.20); overflow:hidden;
+    }
+    .panel::after { content:""; position:absolute; right:-60px; bottom:-60px; width:160px; height:160px; border:1px solid rgba(213,173,100,.14); border-radius:50%; pointer-events:none; }
+    .panel-icon { width:50px; height:50px; display:grid; place-items:center; border-radius:18px; background: rgba(213,173,100,.12); border:1px solid rgba(213,173,100,.3); color:var(--gold-2); font-size:22px; margin-bottom:18px; }
+    .panel h3 { position:relative; z-index:1; color:var(--gold-2); font-size:20px; letter-spacing:.1em; margin-bottom:12px; }
+    .panel p, .panel li { position:relative; z-index:1; color: var(--muted); line-height:1.85; font-size:14px; }
+    .panel ul { list-style:none; display:grid; gap: 9px; }
+    .panel li::before { content:"✦"; color:var(--gold); margin-right:8px; }
+
+    .passport {
+      display:grid; grid-template-columns: 1.05fr .95fr; gap:18px;
+      padding: 20px; border:1px solid var(--line); border-radius: var(--radius-xl);
+      background: radial-gradient(circle at 85% 5%, rgba(213,173,100,.18), transparent 30%), linear-gradient(135deg, rgba(122,28,30,.22), rgba(255,241,205,.05)), rgba(8,6,5,.62);
+      box-shadow: var(--shadow);
+    }
+    .pass-main { padding: 14px; }
+    .pass-id { display:inline-flex; gap: 10px; align-items:center; padding: 8px 12px; border:1px solid var(--line); border-radius:999px; color: var(--gold-2); background:rgba(213,173,100,.08); font-size:13px; letter-spacing:.12em; }
+    .pass-main h2 { margin-top:20px; font-size: clamp(32px, 4vw, 56px); color:var(--gold-2); letter-spacing:.1em; line-height:1.15; }
+    .pass-main p { margin-top:14px; max-width:720px; color: var(--muted); line-height:1.9; }
+    .pass-metrics { display:grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+    .metric { padding: 16px; border:1px dashed rgba(213,173,100,.28); border-radius: 22px; background:rgba(0,0,0,.18); }
+    .metric span { display:block; color: var(--muted-2); font-size:12px; letter-spacing:.12em; }
+    .metric b { display:block; margin-top:8px; color: var(--ivory); font-size:18px; }
+
+    .data-table { display:grid; gap: 10px; margin-top: 6px; }
+    .data-row { display:grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 14px 0; border-bottom:1px dashed rgba(213,173,100,.23); }
+    .data-row:last-child { border-bottom:0; }
+    .data-row span:first-child { color: var(--muted-2); letter-spacing:.1em; }
+    .data-row span:last-child { color: var(--ivory); font-weight:800; }
+
+    .report { display:grid; grid-template-columns: .92fr 1.08fr; gap:18px; }
+    .radar { display:grid; grid-template-columns: repeat(2,1fr); gap:14px; }
+    .gauge { padding:18px; border-radius: 26px; border:1px solid rgba(213,173,100,.22); background: rgba(0,0,0,.2); }
+    .gauge-head { display:flex; justify-content:space-between; gap:12px; color: var(--gold-2); font-weight:800; }
+    .bar { height: 9px; margin-top:14px; border-radius:999px; background:rgba(255,241,205,.12); overflow:hidden; }
+    .bar i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg, var(--wine-3), var(--gold-2)); }
+
+    .life-line { display:grid; grid-template-columns: repeat(6,1fr); gap: 12px; }
+    .life-step { position:relative; min-height:180px; padding:20px; border:1px solid rgba(213,173,100,.22); border-radius: 28px; background: rgba(255,241,205,.052); overflow:hidden; }
+    .life-step.done { background: linear-gradient(145deg, rgba(213,173,100,.12), rgba(255,241,205,.035)); }
+    .life-step.active { border-color: rgba(159,189,140,.55); box-shadow: inset 0 0 0 1px rgba(159,189,140,.16), 0 0 36px rgba(159,189,140,.08); }
+    .life-step .num { font-size:38px; color:rgba(213,173,100,.2); font-weight:900; line-height:1; }
+    .life-step h3 { margin-top:22px; color: var(--gold-2); letter-spacing:.1em; font-size:18px; }
+    .life-step p { margin-top:10px; color: var(--muted); line-height:1.7; font-size:13px; }
+    .state { display:inline-flex; margin-top:12px; padding:6px 10px; border-radius:999px; color:var(--green); border:1px solid rgba(159,189,140,.45); background:rgba(159,189,140,.08); font-size:12px; }
+
+    .source-card { min-height: 420px; display:grid; grid-template-columns: .82fr 1.18fr; gap:18px; }
+    .map-visual { position:relative; min-height: 340px; border:1px solid rgba(213,173,100,.22); border-radius: 28px; background: radial-gradient(circle at 50% 40%, rgba(213,173,100,.14), transparent 46%), rgba(0,0,0,.18); overflow:hidden; }
+    .map-visual::before { content:""; position:absolute; inset:34px; border:1px solid rgba(213,173,100,.15); border-radius:50%; }
+    .map-visual::after { content:"翁中\A 黑杜酒\A 非遗工坊"; white-space:pre; position:absolute; inset:0; display:grid; place-items:center; text-align:center; color:var(--gold-2); font-size:30px; letter-spacing:.14em; line-height:1.55; }
+    .pin { position:absolute; width:14px; height:14px; border-radius:50%; background:var(--gold-2); box-shadow:0 0 0 8px rgba(213,173,100,.12); }
+    .pin.p1 { left:24%; top:32%; } .pin.p2 { right:18%; top:42%; } .pin.p3 { left:40%; bottom:22%; }
+
+    .chain-section { display:grid; grid-template-columns: .85fr 1.15fr; gap:18px; }
+    .qr-card { min-height: 480px; display:grid; place-items:center; text-align:center; }
+    .qr { width: 220px; height: 220px; padding:12px; border-radius:24px; background:var(--ivory); display:grid; place-items:center; box-shadow:0 18px 60px rgba(0,0,0,.38); }
+    .qr-grid { width:100%; height:100%; display:grid; grid-template-columns: repeat(9,1fr); grid-template-rows: repeat(9,1fr); gap:4px; background:#f7eddb; }
+    .qr-grid i { display:block; border-radius:2px; background:#111; }
+    .qr-caption { margin-top:22px; color:var(--gold-2); font-size:20px; letter-spacing:.12em; }
+    .qr-sub { margin-top:8px; color:var(--muted-2); line-height:1.7; }
+
+    .architecture { display:grid; grid-template-columns: repeat(3,1fr); gap:14px; }
+    .arch-box { padding:18px; border:1px solid rgba(213,173,100,.22); border-radius: 24px; background:rgba(0,0,0,.2); }
+    .arch-box b { display:block; color: var(--gold-2); letter-spacing:.08em; margin-bottom:10px; }
+    .arch-box span { color: var(--muted); line-height:1.75; font-size:13px; }
+    .arch-arrow { display:grid; place-items:center; color: var(--gold-2); font-size:26px; }
+
+    .chain-list { display:grid; gap:14px; margin-top:18px; }
+    .chain-item { display:grid; grid-template-columns:54px 1fr auto; gap:16px; align-items:center; padding:18px; border:1px solid rgba(213,173,100,.22); border-radius:24px; background:rgba(0,0,0,.20); }
+    .chain-dot { width:42px; height:42px; display:grid; place-items:center; border-radius:15px; color:#170906; font-weight:900; background:linear-gradient(135deg,var(--gold-2),var(--gold)); }
+    .chain-item strong { display:block; color:var(--gold-2); letter-spacing:.08em; margin-bottom:6px; }
+    .chain-item span { color:var(--muted); font-size:13px; line-height:1.65; }
+    .tag { padding:8px 10px; border:1px solid rgba(159,189,140,.5); border-radius:999px; color:var(--green); font-size:12px; white-space:nowrap; background:rgba(159,189,140,.08); }
+
+    .twin { display:grid; grid-template-columns: 1fr 1fr; gap:18px; }
+    .twin-card { min-height: 420px; display:grid; place-items:center; text-align:center; }
+    .twin-orb { width: 260px; height:260px; border-radius:50%; position:relative; display:grid; place-items:center; background:radial-gradient(circle, rgba(213,173,100,.16), rgba(122,28,30,.16), transparent 70%); border:1px solid rgba(213,173,100,.22); }
+    .twin-orb::before, .twin-orb::after { content:""; position:absolute; border:1px solid rgba(213,173,100,.18); border-radius:50%; transform:rotate(-18deg); }
+    .twin-orb::before { width: 340px; height:116px; }
+    .twin-orb::after { width: 390px; height:150px; transform:rotate(16deg); }
+    .twin-jar { position:relative; width:120px; height:160px; border-radius: 48% 48% 38% 38%; background:linear-gradient(135deg,#2d120c,#7b251e,#180705); border:1px solid rgba(213,173,100,.45); box-shadow:0 20px 70px rgba(0,0,0,.38); }
+    .twin-jar::after { content:"坛A"; position:absolute; left:50%; top:45%; transform:translate(-50%,-50%); color:var(--gold-2); font-weight:900; }
+
+    .memory-wall { display:grid; grid-template-columns: repeat(4,1fr); gap:14px; }
+    .memory { min-height: 230px; border:1px solid rgba(213,173,100,.22); border-radius:28px; padding:18px; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; position:relative; background:linear-gradient(145deg, rgba(122,28,30,.28), rgba(213,173,100,.08)); }
+    .memory::before { content:""; position:absolute; inset:0; background: radial-gradient(circle at 30% 20%, rgba(255,240,210,.16), transparent 24%), linear-gradient(135deg, transparent, rgba(0,0,0,.30)); }
+    .memory:nth-child(2){ background:linear-gradient(145deg, rgba(70,43,22,.45), rgba(213,173,100,.10)); }
+    .memory:nth-child(3){ background:linear-gradient(145deg, rgba(22,45,36,.45), rgba(213,173,100,.10)); }
+    .memory:nth-child(4){ background:linear-gradient(145deg, rgba(74,12,16,.52), rgba(213,173,100,.12)); }
+    .memory b, .memory span { position:relative; z-index:1; }
+    .memory b { color:var(--gold-2); font-size:18px; letter-spacing:.1em; }
+    .memory span { margin-top:8px; color:var(--muted); line-height:1.65; font-size:13px; }
+
+    .shop-card { display:grid; grid-template-columns: 1fr auto; gap:14px; align-items:center; }
+    .price { color: var(--gold-2); font-size:20px; font-weight:900; white-space:nowrap; }
+    .small-btn { display:inline-flex; justify-content:center; padding:9px 12px; border-radius:999px; border:1px solid var(--line); color:var(--gold-2); background:rgba(213,173,100,.08); font-size:13px; margin-top:14px; }
+
+    .demo-mode {
+      position: fixed; right: 26px; bottom: 26px; z-index: 50;
+      width: min(420px, calc(100% - 52px));
+      border:1px solid rgba(213,173,100,.38); border-radius: 28px;
+      background: rgba(8,6,5,.76); backdrop-filter: blur(24px);
+      box-shadow: 0 24px 80px rgba(0,0,0,.42); overflow:hidden;
+    }
+    .demo-mode details { padding: 0; }
+    .demo-mode summary { cursor:pointer; list-style:none; padding: 16px 18px; color:#190906; background:linear-gradient(135deg,var(--gold-2),var(--gold)); font-weight:900; letter-spacing:.08em; }
+    .demo-mode summary::-webkit-details-marker { display:none; }
+    .demo-content { padding:18px; }
+    .demo-content p { color: var(--muted); line-height:1.8; font-size:14px; margin-bottom:10px; }
+    .demo-content ol { padding-left: 20px; color: var(--muted); line-height:1.9; font-size:14px; }
+
+    .footer-card { margin: 38px 0 12px; padding: 38px; border:1px solid var(--line); border-radius:36px; background:linear-gradient(135deg, rgba(213,173,100,.14), rgba(122,28,30,.14)), rgba(8,6,5,.62); text-align:center; }
+    .footer-card h2 { font-size: clamp(28px,4vw,48px); color:var(--gold-2); letter-spacing:.12em; }
+    .footer-card p { margin:16px auto 0; max-width:850px; color:var(--muted); line-height:1.9; }
+    .print-note { margin-top:16px; color:rgba(255,240,210,.38); font-size:12px; letter-spacing:.1em; }
+
+    @media (max-width: 1180px) {
+      .hero, .passport, .report, .source-card, .chain-section, .twin { grid-template-columns: 1fr; }
+      .grid.four, .life-line { grid-template-columns: repeat(2,1fr); }
+      .hero-stats, .memory-wall { grid-template-columns: repeat(2,1fr); }
+      .section-title { flex-direction:column; align-items:flex-start; }
+      .section-title p { text-align:left; }
+    }
+
+    @media (max-width: 760px) {
+      .page { padding: 16px; }
+      .nav { border-radius: 28px; align-items:flex-start; flex-direction:column; }
+      .nav-links { flex-wrap:wrap; justify-content:flex-start; }
+      .hero { padding-top:34px; min-height:auto; }
+      .hero-stats, .grid.four, .grid.three, .grid.two, .pass-metrics, .radar, .life-line, .architecture, .memory-wall { grid-template-columns: 1fr; }
+      .hero-board { min-height:auto; border-radius:30px; }
+      .jar-visual { height:310px; }
+      .orbit.one, .orbit.two { width:330px; }
+      .mini-ledger { grid-template-columns:1fr; }
+      .data-row { grid-template-columns: 1fr; gap:4px; }
+      .chain-item { grid-template-columns:46px 1fr; }
+      .tag { grid-column: 2 / 3; justify-self:start; }
+      .demo-mode { position: static; width:100%; margin: 24px 0 0; }
+    }
+
+    @media print {
+      .nav, .hero-actions, .demo-mode { display:none; }
+      body { background:#080605; }
+      .page { padding:20px; }
+      .panel, .hero-board, .passport, .footer-card, .life-step, .memory { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="nav">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <div class="seal">酿</div>
+        <div>
+          <strong>翁中疗芯酿</strong>
+          <span>Wine Jar Rights Center</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#passport">身份卡</a>
+        <a href="#report">体质报告</a>
+        <a href="#life">生命周期</a>
+        <a href="#chain">存证架构</a>
+        <a href="#rights">权益中心</a>
+      </div>
+      <div class="status-chip"><i class="pulse"></i> 卡片已激活</div>
+    </nav>
+
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <div class="eyebrow">黑杜酒非遗工坊 · 数字酒坛权益中心</div>
+        <h1>一坛一链<br />一酿一证</h1>
+        <p class="sub-title">
+          用户完成黑杜酒非遗工坊体验后，实体权益卡将绑定专属酒坛编号、体质酿造报告、原料溯源批次与封坛记录，并生成唯一Hash，形成可查询、可验证、可纪念、可复购的数字酒坛档案。
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#passport">进入数字权益中心 →</a>
+          <a class="btn" href="#chain">查看区块链存证逻辑</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>WZLX-001</strong><span>专属数字酒坛编号</span></div>
+          <div class="stat"><strong>已激活</strong><span>实体权益卡状态</span></div>
+          <div class="stat"><strong>SHA-256</strong><span>档案摘要算法</span></div>
+          <div class="stat"><strong>NFC / QR</strong><span>现场扫码与近场感应入口</span></div>
+        </div>
+      </div>
+
+      <aside class="hero-board" aria-label="数字酒坛主视觉">
+        <div class="board-head">
+          <div>
+            <small>EXCLUSIVE TRACEABILITY CARD</small>
+            <strong>数字酒坛权益卡</strong>
+          </div>
+          <div class="nfc">NFC</div>
+        </div>
+        <div class="jar-visual">
+          <div class="orbit one"></div>
+          <div class="orbit two"></div>
+          <div class="jar" aria-hidden="true"></div>
+        </div>
+        <div class="hash-box">
+          <div class="label">Blockchain Archive Hash</div>
+          <div class="hash-code">0x8f3a9d7c2e1b4a6c9d0e72f41a88c23e5c691d6b77a2f0d9e4b1026c8a93f1</div>
+        </div>
+        <div class="mini-ledger">
+          <div><b>链下档案</b><span>详细体验数据</span></div>
+          <div><b>链上Hash</b><span>防篡改校验</span></div>
+          <div><b>卡片入口</b><span>扫码/NFC查询</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="sections" id="passport">
+      <div class="section-title">
+        <h2>数字身份卡</h2>
+        <p>让评委一眼看到：这张实体卡不是装饰，而是绑定了用户、酒坛、权益与存证状态的数字入口。</p>
+      </div>
+      <div class="passport">
+        <div class="pass-main">
+          <div class="pass-id">CARD-WZLX-2026-001</div>
+          <h2>体验用户的专属<br />黑杜酒数字酒坛</h2>
+          <p>本卡用于记录用户在黑杜酒非遗工坊中的完整体验过程，包括体质定制、原料批次、酿造流程、封坛时间、Hash存证与后续复购权益。</p>
+        </div>
+        <div class="pass-metrics">
+          <div class="metric"><span>持卡人</span><b>体验用户</b></div>
+          <div class="metric"><span>酒坛编号</span><b>坛A-001</b></div>
+          <div class="metric"><span>卡片状态</span><b>已激活</b></div>
+          <div class="metric"><span>权益等级</span><b>非遗体验纪念卡</b></div>
+          <div class="metric"><span>存证状态</span><b>Hash 已生成</b></div>
+          <div class="metric"><span>预计开坛</span><b>2026.06.13</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sections" id="archive">
+      <div class="section-title">
+        <h2>酒坛档案</h2>
+        <p>将一次工坊体验沉淀为可查询的个人化非遗档案，增强纪念感与后续服务连接。</p>
+      </div>
+      <div class="grid two">
+        <div class="panel">
+          <div class="panel-icon">甕</div>
+          <h3>基础信息</h3>
+          <div class="data-table">
+            <div class="data-row"><span>项目名称</span><span>翁中疗芯酿——黑杜酒非遗工坊现代化破圈开拓者</span></div>
+            <div class="data-row"><span>酒坛编号</span><span>WZLX-2026-001 / 坛A-001</span></div>
+            <div class="data-row"><span>工坊编号</span><span>翁中黑杜酒非遗工坊 A-001</span></div>
+            <div class="data-row"><span>封坛日期</span><span>2026.05.23 14:30</span></div>
+            <div class="data-row"><span>原料批次</span><span>HDJ-0523 · 黑杜米精选批次</span></div>
+            <div class="data-row"><span>档案状态</span><span>已建档 / 已绑定实体卡 / 可扫码查询</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-icon">证</div>
+          <h3>档案摘要</h3>
+          <ul>
+            <li>实体酒坛：坛A-001，已完成封坛记录</li>
+            <li>实体卡片：支持二维码与NFC双入口</li>
+            <li>数字凭证：生成专属数字酒坛纪念档案</li>
+            <li>数据校验：关键字段生成Hash用于防篡改验证</li>
+            <li>后续服务：开坛提醒、复购优惠、文创礼盒推荐</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sections" id="report">
+      <div class="section-title">
+        <h2>AI体质酿造报告</h2>
+        <p>强化项目差异化：不是简单卖酒，而是用体质画像与风味偏好生成个性化酿造建议。</p>
+      </div>
+      <div class="report">
+        <div class="panel">
+          <div class="panel-icon">养</div>
+          <h3>平衡养护型</h3>
+          <div class="data-table">
+            <div class="data-row"><span>推荐温度</span><span>26℃ - 28℃</span></div>
+            <div class="data-row"><span>发酵周期</span><span>21 天低温慢酿</span></div>
+            <div class="data-row"><span>风味倾向</span><span>米香突出、酒体柔和、微甜回甘</span></div>
+            <div class="data-row"><span>养生关键词</span><span>温和、舒缓、低刺激、轻滋养</span></div>
+            <div class="data-row"><span>推荐场景</span><span>节庆礼赠 / 家庭养生 / 工坊纪念</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-icon">谱</div>
+          <h3>风味数据仪表盘</h3>
+          <div class="radar">
+            <div class="gauge"><div class="gauge-head"><span>米香度</span><b>92%</b></div><div class="bar"><i style="width:92%"></i></div></div>
+            <div class="gauge"><div class="gauge-head"><span>柔和度</span><b>86%</b></div><div class="bar"><i style="width:86%"></i></div></div>
+            <div class="gauge"><div class="gauge-head"><span>甜润度</span><b>78%</b></div><div class="bar"><i style="width:78%"></i></div></div>
+            <div class="gauge"><div class="gauge-head"><span>酒体厚度</span><b>73%</b></div><div class="bar"><i style="width:73%"></i></div></div>
+            <div class="gauge"><div class="gauge-head"><span>回甘感</span><b>81%</b></div><div class="bar"><i style="width:81%"></i></div></div>
+            <div class="gauge"><div class="gauge-head"><span>刺激感</span><b>24%</b></div><div class="bar"><i style="width:24%"></i></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sections" id="life">
+      <div class="section-title">
+        <h2>酒坛生命周期</h2>
+        <p>把酒坛从一次性体验转化为持续服务：建档、封坛、发酵、开坛、复购，每一步都有记录。</p>
+      </div>
+      <div class="life-line">
+        <div class="life-step done"><div class="num">01</div><h3>已建档</h3><p>用户完成工坊签到，绑定实体权益卡。</p><span class="state">已完成</span></div>
+        <div class="life-step done"><div class="num">02</div><h3>已选米</h3><p>绑定黑杜米批次 HDJ-0523，记录原料来源。</p><span class="state">已完成</span></div>
+        <div class="life-step done"><div class="num">03</div><h3>已拌曲</h3><p>根据体质报告生成个性化风味建议。</p><span class="state">已完成</span></div>
+        <div class="life-step done"><div class="num">04</div><h3>已封坛</h3><p>完成封坛仪式，生成数字酒坛Hash。</p><span class="state">已完成</span></div>
+        <div class="life-step active"><div class="num">05</div><h3>发酵中</h3><p>预计发酵周期21天，系统保留开坛提醒。</p><span class="state">进行中</span></div>
+        <div class="life-step"><div class="num">06</div><h3>可开坛</h3><p>到期后连接复购、礼盒、活动预约等服务。</p><span class="state">待解锁</span></div>
+      </div>
+    </section>
+
+    <section class="sections" id="source">
+      <div class="section-title">
+        <h2>黑杜酒非遗溯源</h2>
+        <p>突出项目文化根基与地方真实性，让数字化服务落在“非遗工坊”这个真实场景中。</p>
+      </div>
+      <div class="source-card">
+        <div class="map-visual"><i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i></div>
+        <div class="panel">
+          <div class="panel-icon">源</div>
+          <h3>产地与工艺档案</h3>
+          <div class="data-table">
+            <div class="data-row"><span>非遗工坊</span><span>翁中黑杜酒非遗工坊</span></div>
+            <div class="data-row"><span>核心原料</span><span>黑杜米、水、酒曲、传统发酵环境</span></div>
+            <div class="data-row"><span>工艺来源</span><span>黑杜酒传统酿造技艺</span></div>
+            <div class="data-row"><span>体验场景</span><span>沉浸式非遗手作体验 + 艺术疗愈工坊</span></div>
+            <div class="data-row"><span>文化价值</span><span>地方酒俗、手作技艺、节庆礼赠、青年传承</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sections" id="chain">
+      <div class="section-title">
+        <h2>区块链存证架构</h2>
+        <p>页面直接解释“链上存什么、链下存什么”，避免评委追问时显得概念空泛。</p>
+      </div>
+      <div class="chain-section">
+        <div class="panel qr-card">
+          <div>
+            <div class="qr" aria-label="示意二维码">
+              <div class="qr-grid">
+                <i></i><i></i><i></i><span></span><i></i><span></span><i></i><i></i><i></i>
+                <i></i><span></span><i></i><i></i><span></span><i></i><i></i><span></span><i></i>
+                <i></i><i></i><i></i><span></span><i></i><span></span><i></i><i></i><i></i>
+                <span></span><i></i><span></span><i></i><i></i><span></span><i></i><span></span><i></i>
+                <i></i><span></span><i></i><i></i><span></span><i></i><span></span><i></i><span></span>
+                <span></span><i></i><i></i><span></span><i></i><span></span><i></i><i></i><span></span>
+                <i></i><i></i><i></i><span></span><i></i><i></i><span></span><i></i><i></i>
+                <i></i><span></span><i></i><i></i><span></span><i></i><i></i><span></span><i></i>
+                <i></i><i></i><i></i><span></span><i></i><span></span><i></i><i></i><i></i>
+              </div>
+            </div>
+            <div class="qr-caption">扫码查看数字酒坛档案</div>
+            <p class="qr-sub">实体卡支持二维码与NFC双入口，适合答辩现场快速演示。</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-icon">链</div>
+          <h3>轻量化链上/链下方案</h3>
+          <div class="architecture">
+            <div class="arch-box"><b>链下保存</b><span>用户昵称、体质问卷、体验照片、酿造记录、权益信息等详细内容。</span></div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-box"><b>链上存证</b><span>酒坛编号、原料批次、封坛时间、卡片ID与档案Hash。</span></div>
+          </div>
+          <div class="chain-list">
+            <div class="chain-item"><div class="chain-dot">1</div><div><strong>采集档案字段</strong><span>将工坊体验、原料批次、封坛日期与定制参数结构化。</span></div><div class="tag">数据建档</div></div>
+            <div class="chain-item"><div class="chain-dot">2</div><div><strong>生成唯一Hash</strong><span>通过SHA-256为档案生成不可逆摘要，作为数据指纹。</span></div><div class="tag">防篡改</div></div>
+            <div class="chain-item"><div class="chain-dot">3</div><div><strong>绑定实体卡</strong><span>Hash与二维码/NFC卡片ID绑定，实现“一卡一坛一档案”。</span></div><div class="tag">可验证</div></div>
+            <div class="chain-item"><div class="chain-dot">4</div><div><strong>保护隐私</strong><span>不将用户隐私与完整配方直接上链，只上链摘要与关键索引。</span></div><div class="tag">更合规</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sections" id="twin">
+      <div class="section-title">
+        <h2>数字孪生酒坛</h2>
+        <p>用可视化方式解释“数字酒坛”不是噱头，而是实体酒坛、实体卡与数字档案的绑定关系。</p>
+      </div>
+      <div class="twin">
+        <div class="panel twin-card">
+          <div>
+            <div class="twin-orb"><div class="twin-jar"></div></div>
+            <h3 style="margin-top:26px;">Digital Twin Jar</h3>
+            <p>实体酒坛：坛A-001 ｜ 实体卡：CARD-WZLX-001 ｜ 档案Hash：0x8f3a...</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-icon">联</div>
+          <h3>三重绑定关系</h3>
+          <ul>
+            <li>实体酒坛：真实封坛对象，承载非遗手作体验</li>
+            <li>实体卡片：二维码/NFC入口，作为现场展示与用户留存物</li>
+            <li>数字档案：保存体验记录、酿造参数、溯源信息与权益内容</li>
+            <li>Hash存证：为档案生成唯一数据指纹，支持后续校验</li>
+            <li>会员入口：连接开坛提醒、复购商城与工坊活动预约</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sections" id="memory">
+      <div class="section-title">
+        <h2>我的工坊记忆</h2>
+        <p>后期可以替换成真实照片。答辩版先用高级占位卡，增强项目落地感与体验感。</p>
+      </div>
+      <div class="memory-wall">
+        <div class="memory"><b>识米体验</b><span>认识黑杜米原料、产地与传统酿造文化。</span></div>
+        <div class="memory"><b>蒸饭体验</b><span>参与古法蒸制流程，感受手作节奏。</span></div>
+        <div class="memory"><b>拌曲体验</b><span>结合体质定制，生成个性化风味建议。</span></div>
+        <div class="memory"><b>封坛合影</b><span>完成封坛仪式，生成数字酒坛纪念档案。</span></div>
+      </div>
+    </section>
+
+    <section class="sections" id="rights">
+      <div class="section-title">
+        <h2>权益中心</h2>
+        <p>解释这张卡“有什么用”，从纪念凭证延伸到开坛提醒、复购优惠与工坊活动预约。</p>
+      </div>
+      <div class="grid four">
+        <div class="panel"><div class="panel-icon">证</div><h3>数字纪念凭证</h3><p>保留用户专属封坛记录，形成个人化非遗体验纪念。</p></div>
+        <div class="panel"><div class="panel-icon">醒</div><h3>开坛提醒</h3><p>发酵周期结束后，提醒用户回访工坊或线上查看。</p></div>
+        <div class="panel"><div class="panel-icon">礼</div><h3>复购优惠</h3><p>连接定制酒、原料包、文创礼盒与会员专属权益。</p></div>
+        <div class="panel"><div class="panel-icon">约</div><h3>活动预约</h3><p>预约下一次非遗工坊、亲子体验、企业团建活动。</p></div>
+      </div>
+    </section>
+
+    <section class="sections" id="shop">
+      <div class="section-title">
+        <h2>推荐服务</h2>
+        <p>答辩页面中加入轻量商城入口，帮助评委看到从体验到复购的商业闭环。</p>
+      </div>
+      <div class="grid four">
+        <div class="panel shop-card"><div><div class="panel-icon">盒</div><h3>黑杜酒定制礼盒</h3><p>节庆礼赠与企业定制场景。</p><a class="small-btn">加入愿望单</a></div><div class="price">预约</div></div>
+        <div class="panel shop-card"><div><div class="panel-icon">券</div><h3>非遗工坊体验券</h3><p>亲子、研学、团建体验入口。</p><a class="small-btn">了解详情</a></div><div class="price">¥99+</div></div>
+        <div class="panel shop-card"><div><div class="panel-icon">米</div><h3>黑杜米原料包</h3><p>延伸家庭轻体验与文创消费。</p><a class="small-btn">预约上新</a></div><div class="price">预售</div></div>
+        <div class="panel shop-card"><div><div class="panel-icon">卡</div><h3>数字纪念卡</h3><p>定制封坛档案与纪念权益。</p><a class="small-btn">生成样卡</a></div><div class="price">权益</div></div>
+      </div>
+    </section>
+
+    <footer class="footer-card">
+      <h2>非遗不是被观看，而是被重新参与。</h2>
+      <p>“翁中疗芯酿”通过实体权益卡、数字酒坛档案与区块链Hash存证，将黑杜酒非遗工坊转化为年轻人愿意体验、愿意分享、愿意复购的文化消费场景。</p>
+      <div class="print-note">适用于：省赛答辩现场扫码演示 / 小程序原型说明 / 实体卡链接落地页</div>
+    </footer>
+
+    <aside class="demo-mode">
+      <details open>
+        <summary>答辩演示模式</summary>
+        <div class="demo-content">
+          <p>现场讲解可以按这个顺序走：</p>
+          <ol>
+            <li>实体权益卡扫码或NFC进入数字酒坛档案。</li>
+            <li>页面展示用户、酒坛、体质报告和原料批次。</li>
+            <li>系统把关键字段生成Hash，用于区块链存证。</li>
+            <li>后续连接开坛提醒、复购商城和工坊活动预约。</li>
+          </ol>
+        </div>
+      </details>
+    </aside>
+  </main>
+</body>
+</html>
